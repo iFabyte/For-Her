@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Belise ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            width: 100%;
+            height: 100vh;
+        }
+
+        /* Cover Page with couple background */
+        .cover-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.5s ease;
+            background: #1a1510;
+        }
+
+        .cover-bg-image {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70%;
+            height: 85%;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .cover-bg-image {
+                width: 90%;
+                height: 60%;
+            }
+        }
+
+        .cover-page.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .hearts-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            opacity: 0.2;
+            z-index: 2;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 30px;
+            animation: float 6s infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 200, 100, 0.8));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .question-box {
+            background: rgba(26, 21, 16, 0.85);
+            padding: 60px 50px;
+            border-radius: 30px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.6);
+            text-align: center;
+            max-width: 550px;
+            width: 90%;
+            animation: pulse 2s infinite;
+            position: relative;
+            z-index: 10;
+            border: 3px solid rgba(212, 165, 116, 0.6);
+            backdrop-filter: blur(15px);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .question-box h1 {
+            background: linear-gradient(135deg, #d4a574 0%, #f4c96b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 3em;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 2px 4px rgba(212, 165, 116, 0.5));
+        }
+
+        .question-box p {
+            font-size: 1.6em;
+            color: #f4c96b;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        /* Mobile responsive for question box */
+        @media (max-width: 768px) {
+            .question-box {
+                padding: 40px 30px;
+                max-width: 90%;
+            }
+            
+            .question-box h1 {
+                font-size: 2.2em;
+            }
+            
+            .question-box p {
+                font-size: 1.3em;
+            }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 18px 45px;
+            font-size: 1.3em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            button {
+                padding: 15px 35px;
+                font-size: 1.1em;
+            }
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #d4a574 0%, #f4c96b 100%);
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(212, 165, 116, 0.6);
+        }
+
+        .no-btn {
+            background: #ddd;
+            color: #666;
+            position: relative;
+        }
+
+        .no-btn:hover {
+            background: #ccc;
+        }
+
+        /* Main Content Page */
+        .main-content {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease;
+        }
+
+        .main-content.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Slideshow Background */
+        .slideshow-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: linear-gradient(135deg, #2c2416 0%, #1a1510 100%);
+        }
+
+        .slideshow-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        /* Photos fall from top and appear in corners */
+        .slide img, .slide video {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.7);
+            opacity: 0.7;
+            border: 3px solid rgba(212, 165, 116, 0.4);
+            animation: photoFall 3s ease-out forwards;
+            position: relative;
+            z-index: 5;
+        }
+
+        @keyframes photoFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+        }
+
+        /* Position photos and videos in different corners and edges */
+        .slide:nth-child(1) { top: 5%; left: 5%; z-index: 5; }
+        .slide:nth-child(2) { top: 5%; right: 5%; z-index: 5; }
+        .slide:nth-child(3) { top: 40%; left: 2%; z-index: 5; }
+        .slide:nth-child(4) { top: 40%; right: 2%; z-index: 5; }
+        .slide:nth-child(5) { bottom: 5%; left: 5%; z-index: 5; }
+        .slide:nth-child(6) { bottom: 5%; right: 5%; z-index: 5; }
+        .slide:nth-child(7) { top: 3%; left: 50%; transform: translateX(-50%); z-index: 5; }
+        .slide:nth-child(8) { bottom: 3%; left: 50%; transform: translateX(-50%); z-index: 5; }
+        .slide:nth-child(9) { top: 20%; left: 5%; z-index: 5; }
+        .slide:nth-child(10) { top: 20%; right: 5%; z-index: 5; }
+        .slide:nth-child(11) { top: 60%; left: 5%; z-index: 5; }
+        .slide:nth-child(12) { top: 60%; right: 5%; z-index: 5; }
+        .slide:nth-child(13) { top: 10%; left: 25%; z-index: 5; }
+        .slide:nth-child(14) { top: 10%; right: 25%; z-index: 5; }
+
+        /* Mobile responsive for slides */
+        @media (max-width: 768px) {
+            .slide img, .slide video {
+                width: 100px;
+                height: 100px;
+            }
+            
+            /* Adjust positions for mobile - keep them in corners */
+            .slide:nth-child(1) { top: 3%; left: 2%; }
+            .slide:nth-child(2) { top: 3%; right: 2%; }
+            .slide:nth-child(3) { top: 25%; left: 1%; }
+            .slide:nth-child(4) { top: 25%; right: 1%; }
+            .slide:nth-child(5) { bottom: 3%; left: 2%; }
+            .slide:nth-child(6) { bottom: 3%; right: 2%; }
+            .slide:nth-child(7) { top: 1%; left: 50%; transform: translateX(-50%); }
+            .slide:nth-child(8) { bottom: 1%; left: 50%; transform: translateX(-50%); }
+            .slide:nth-child(9) { top: 15%; left: 2%; }
+            .slide:nth-child(10) { top: 15%; right: 2%; }
+            .slide:nth-child(11) { top: 50%; left: 2%; }
+            .slide:nth-child(12) { top: 50%; right: 2%; }
+            .slide:nth-child(13) { top: 8%; left: 20%; }
+            .slide:nth-child(14) { top: 8%; right: 20%; }
+        }
+
+        /* Falling petals/blooms */
+        .petal {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: radial-gradient(circle, #f4c96b 0%, #d4a574 100%);
+            border-radius: 50% 0 50% 0;
+            animation: fall linear infinite;
+            opacity: 0.8;
+            box-shadow: 0 0 10px rgba(244, 201, 107, 0.5);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        .petal:nth-child(odd) {
+            animation-duration: 8s;
+        }
+
+        .petal:nth-child(even) {
+            animation-duration: 12s;
+        }
+
+        /* Scrolling Text */
+        .scrolling-container {
+            position: absolute;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .scrolling-text {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 60px;
+            border-radius: 30px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8), 0 0 100px rgba(212, 165, 116, 0.3);
+            max-width: 850px;
+            width: 90%;
+            height: 70vh;
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(212, 165, 116, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 100;
+        }
+
+        .text-content {
+            animation: autoScroll 120s linear forwards;
+            padding-top: 70vh;
+        }
+
+        @keyframes autoScroll {
+            from {
+                transform: translateY(0);
+            }
+            to {
+                transform: translateY(-100%);
+            }
+        }
+
+        /* Mobile responsive for text */
+        @media (max-width: 768px) {
+            .scrolling-text {
+                padding: 30px 25px;
+                width: 95%;
+                height: 60vh;
+            }
+            
+            .text-content {
+                padding-top: 60vh;
+            }
+        }
+
+        .scrolling-text p {
+            font-size: 1.4em;
+            line-height: 2.2;
+            color: #1a1510;
+            margin-bottom: 35px;
+            text-align: center;
+            animation: fadeInText 2s ease-in-out;
+        }
+
+        @media (max-width: 768px) {
+            .scrolling-text p {
+                font-size: 1.1em;
+                line-height: 1.9;
+                margin-bottom: 25px;
+            }
+        }
+
+        .scrolling-text .highlight {
+            background: linear-gradient(135deg, #d4a574 0%, #c89350 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+            font-size: 1.15em;
+            filter: drop-shadow(0 2px 3px rgba(212, 165, 116, 0.4));
+        }
+
+        .scrolling-text .name-highlight {
+            background: linear-gradient(135deg, #c89350 0%, #8b6332 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+            font-size: 1.3em;
+            filter: drop-shadow(0 3px 5px rgba(200, 147, 80, 0.6));
+        }
+
+        @keyframes fadeInText {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .poem {
+            font-style: italic;
+            color: #8b6332;
+            font-size: 1.25em;
+            margin: 45px 0;
+            padding: 25px;
+            border-left: 5px solid #d4a574;
+            background-color: rgba(212, 165, 116, 0.1);
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        .french {
+            color: #5a4a3a;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        .signature {
+            font-size: 1.6em;
+            background: linear-gradient(135deg, #d4a574 0%, #c89350 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-top: 40px;
+            font-weight: bold;
+            animation: heartbeat 2s infinite;
+            filter: drop-shadow(0 3px 5px rgba(212, 165, 116, 0.4));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.08); }
+            20%, 40% { transform: scale(1); }
+        }
+
+        /* Sparkle effect */
+        .sparkle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #f4c96b;
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+            box-shadow: 0 0 10px rgba(244, 201, 107, 0.8);
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Ending screen */
+        .ending-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .ending-screen.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .ending-content {
+            text-align: center;
+            color: #f4c96b;
+            animation: fadeIn 2s ease;
+        }
+
+        .ending-content h1 {
+            font-size: 3em;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #d4a574 0%, #f4c96b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .ending-content p {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+
+        .restart-btn {
+            margin-top: 30px;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            background: linear-gradient(135deg, #d4a574 0%, #f4c96b 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(212, 165, 116, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .restart-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(212, 165, 116, 0.7);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .ending-content h1 {
+                font-size: 2em;
+            }
+            .ending-content p {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cover Page -->
+    <div class="cover-page" id="coverPage">
+        <img src="1.jpeg" class="cover-bg-image" alt="Belise">
+        <div class="hearts-background" id="heartsBackground"></div>
+        <div class="question-box">
+            <h1>Belise ❤️</h1>
+            <p>Will you be my Valentine?</p>
+            <div class="buttons">
+                <button class="yes-btn" onclick="acceptProposal()">Yes! 💕</button>
+                <button class="no-btn" id="noBtn" onclick="rejectProposal()">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <div class="slideshow-background">
+            <div class="slideshow-container" id="slideshowContainer"></div>
+            <div id="petalsContainer"></div>
+        </div>
+        
+        <div class="scrolling-container">
+            <div class="scrolling-text">
+                <div class="text-content" id="textContent">
+                    <p><span class="name-highlight">Belise, mon amour…</span></p>
+                    
+                    <p>Though our days have not always walked the smoothest roads, my heart has never learned another direction but yours. We have stumbled, yes—like all souls who dare to love deeply— yet even in the falling, I have never fallen away from you.</p>
+                    
+                    <p>Do not bind your gaze to the ghost of who I was, for that boy has laid his old skin upon the earth. See me now— as I stand before you in this present hour, a heart humbled, a spirit growing, a man who wakes each day with but one true wish: <span class="highlight">your happiness</span>. 💞</p>
+                    
+                    <p><span class="french">Je crois en l'avenir, Belise. Je crois en un demain plus doux, plus lumineux— et dans chaque futur que j'ose imaginer, tu marches à mes côtés, main dans la mienne.</span> Without you, the world is possible… but with you, it becomes <span class="highlight">beautiful</span>. ✨</p>
+                    
+                    <p>Love is not the absence of storms, but the courage to hold one another beneath the rain. And if fate should test us again, then let it see how fiercely I choose you— not as a memory, not as a mistake, but as my <span class="highlight">present</span>, my <span class="highlight">becoming</span>, my <span class="highlight">home</span>.</p>
+                    
+                    <p><span class="french">Je ne te promets pas la perfection, mais je te promets la vérité, la patience, et un amour qui apprend, qui grandit, et qui ne s'enfuit pas quand la nuit s'attarde.</span> 🌙</p>
+                    
+                    <p><span class="name-highlight">Belise…</span> if my heart were a kingdom, thou wouldst be both its crown and its quiet peace. And if love be a journey without map nor certainty, then let me walk it—with you— today, tomorrow, and every brave day after. 💖</p>
+                    
+                    <p><span class="french">Toujours avec toi. Toujours pour toi. Je t'aime, profondément.</span> 🌹</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ending Screen -->
+    <div class="ending-screen" id="endingScreen">
+        <div class="ending-content">
+            <h1>💕 Forever Yours 💕</h1>
+            <p>Je t'aime, Belise</p>
+            <p>Toujours et pour toujours</p>
+            <button class="restart-btn" onclick="restartExperience()">Read Again ❤️</button>
+        </div>
+    </div>
+
+    <!-- Audio elements -->
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- Romantic ambient sounds -->
+    <audio id="ambientSound" loop>
+        <source src="https://cdn.pixabay.com/audio/2022/03/10/audio_c8c6e83d82.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Create floating hearts on cover page
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsBackground');
+            const hearts = ['❤️', '💕', '💖', '💗', '💝', '💞', '🌹'];
+            
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // Create slideshow
+        function createSlideshow() {
+            const container = document.getElementById('slideshowContainer');
+            
+            // Array of all media
+            const media = [
+                { type: 'image', src: 'b1.jpg' },
+                { type: 'image', src: 'b2.jpg' },
+                { type: 'image', src: 'b3.jpg' },
+                { type: 'image', src: 'b4.jpg' },
+                { type: 'image', src: 'b5.jpg' },
+                { type: 'image', src: 'b6.jpg' },
+                { type: 'image', src: 'b7.jpg' },
+                { type: 'image', src: '2.jpeg' },
+                { type: 'image', src: '3.jpeg' },
+                { type: 'image', src: '4.jpeg' },
+                { type: 'image', src: '5.jpeg' },
+                { type: 'video', src: 'bb.mp4' },
+                { type: 'video', src: '6.mp4' },
+                { type: 'video', src: '7.mp4' }
+            ];
+            
+            // Create slides
+            media.forEach((item, index) => {
+                const slide = document.createElement('div');
+                slide.className = 'slide';
+                
+                if (item.type === 'image') {
+                    const img = document.createElement('img');
+                    img.src = item.src;
+                    slide.appendChild(img);
+                } else {
+                    const video = document.createElement('video');
+                    video.src = item.src;
+                    video.muted = true;
+                    video.playsInline = true;
+                    video.setAttribute('data-index', index);
+                    slide.appendChild(video);
+                }
+                
+                container.appendChild(slide);
+            });
+            
+            // Start slideshow
+            let currentSlide = 0;
+            const slides = container.querySelectorAll('.slide');
+            let slideshowTimeout;
+            
+            function showSlide(index) {
+                // Clear any existing timeout
+                if (slideshowTimeout) {
+                    clearTimeout(slideshowTimeout);
+                }
+                
+                slides.forEach((slide, i) => {
+                    if (i === index) {
+                        slide.classList.add('active');
+                        const video = slide.querySelector('video');
+                        if (video) {
+                            // Reset and play video
+                            video.currentTime = 0;
+                            video.play().catch(e => console.log('Video play error'));
+                            
+                            // Wait for video to end
+                            video.onended = () => {
+                                currentSlide = (currentSlide + 1) % slides.length;
+                                showSlide(currentSlide);
+                            };
+                        } else {
+                            // For images, show for 5 seconds
+                            slideshowTimeout = setTimeout(() => {
+                                currentSlide = (currentSlide + 1) % slides.length;
+                                showSlide(currentSlide);
+                            }, 5000);
+                        }
+                    } else {
+                        slide.classList.remove('active');
+                        const video = slide.querySelector('video');
+                        if (video) {
+                            video.pause();
+                            video.currentTime = 0;
+                        }
+                    }
+                });
+            }
+            
+            showSlide(0);
+        }
+
+        // Create falling petals/blooms
+        function createFallingPetals() {
+            const container = document.getElementById('petalsContainer');
+            
+            for (let i = 0; i < 30; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDelay = Math.random() * 10 + 's';
+                petal.style.animationDuration = (Math.random() * 8 + 8) + 's';
+                container.appendChild(petal);
+            }
+        }
+
+        // Create sparkles
+        function createSparkles() {
+            const container = document.querySelector('.slideshow-background');
+            
+            for (let i = 0; i < 50; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(sparkle);
+            }
+        }
+
+        function restartExperience() {
+            // Hide ending screen
+            const endingScreen = document.getElementById('endingScreen');
+            endingScreen.classList.remove('show');
+            
+            // Restart text animation
+            const textContent = document.getElementById('textContent');
+            textContent.style.animation = 'none';
+            
+            // Trigger reflow
+            setTimeout(() => {
+                textContent.style.animation = 'autoScroll 120s linear forwards';
+                detectTextEnd(); // Restart countdown
+            }, 10);
+        }
+
+        function detectTextEnd() {
+            // After 120 seconds (text scroll duration), show ending screen
+            setTimeout(() => {
+                const endingScreen = document.getElementById('endingScreen');
+                endingScreen.classList.add('show');
+                
+                // Auto-close after 5 seconds (optional - user can click restart)
+                setTimeout(() => {
+                    // You can uncomment this to auto-close
+                    // window.close();
+                }, 5000);
+            }, 120000); // 120 seconds = 2 minutes
+        }
+
+        let noBtnClickCount = 0;
+
+        function rejectProposal() {
+            noBtnClickCount++;
+            const noBtn = document.getElementById('noBtn');
+            
+            // Make the No button harder to click
+            if (noBtnClickCount === 1) {
+                noBtn.style.position = 'absolute';
+            }
+            
+            // Move the button randomly
+            const maxX = window.innerWidth - 150;
+            const maxY = window.innerHeight - 100;
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            // Make Yes button bigger and more attractive
+            const yesBtn = document.querySelector('.yes-btn');
+            yesBtn.style.transform = `scale(${1 + noBtnClickCount * 0.12})`;
+        }
+
+        function acceptProposal() {
+            const coverPage = document.getElementById('coverPage');
+            const mainContent = document.getElementById('mainContent');
+            const music = document.getElementById('bgMusic');
+            const ambientSound = document.getElementById('ambientSound');
+            
+            // Hide cover page
+            coverPage.classList.add('hidden');
+            
+            // Show main content
+            setTimeout(() => {
+                mainContent.classList.add('active');
+                
+                // Play music with user interaction
+                const playMusic = () => {
+                    music.play().then(() => {
+                        console.log('Music playing!');
+                    }).catch(e => {
+                        console.log('Music play failed, trying ambient sound');
+                        // If music.mp3 fails, try ambient sound
+                        ambientSound.play().catch(err => {
+                            console.log('Ambient sound also failed:', err);
+                        });
+                    });
+                    
+                    // Also play ambient romantic sound
+                    ambientSound.volume = 0.3; // Lower volume for ambient
+                    ambientSound.play().catch(e => console.log('Ambient sound error:', e));
+                };
+                
+                playMusic();
+                
+                createSlideshow();
+                createSparkles();
+                createFallingPetals();
+                detectTextEnd(); // Start countdown to ending
+            }, 500);
+        }
+
+        // Initialize
+        createFloatingHearts();
+    </script>
+</body>
+</html>
